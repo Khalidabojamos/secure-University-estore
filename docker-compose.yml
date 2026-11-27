@@ -1,29 +1,90 @@
-services:
+﻿services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: secure_university_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password123
-    ports:
-      - "5433:5432"
+      POSTGRES_DB: ${DB_NAME:-secure_store}
+      POSTGRES_USER: ${DB_USER:-store_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-store_user} -d ${DB_NAME:-secure_store}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   web:
     build: .
-    command: >
-      sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-change-me-in-production}
+      DEBUG: ${DEBUG:-True}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,0.0.0.0,web,proxy}
+      DB_NAME: ${DB_NAME:-secure_store}
+      DB_USER: ${DB_USER:-store_user}
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+      DB_HOST: db
+      DB_PORT: 5432
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: 1025
+      PAYLAB_WEBHOOK_SECRET: ${PAYLAB_WEBHOOK_SECRET:-change-me-webhook-secret}
     ports:
       - "8000:8000"
-    environment:
-      DB_NAME: secure_university_db
-      DB_USER: postgres
-      DB_PASSWORD: password123
-      DB_HOST: db
-      DB_PORT: "5432"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    networks:
+      - public
+      - internal
+
+  paylab:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./paylab:/app
+    command: python server.py
+    environment:
+      PAYLAB_WEBHOOK_SECRET: ${PAYLAB_WEBHOOK_SECRET:-change-me-webhook-secret}
+      APP_WEBHOOK_URL: http://web:8000/api/payments/webhook/
+    depends_on:
+      - web
+    networks:
+      - internal
+
+  internal-svc:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./internal-svc:/app
+    command: python server.py
+    networks:
+      - internal
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+    networks:
+      - public
+
+  proxy:
+    image: nginx:alpine
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+    networks:
+      - public
 
 volumes:
   pgdata:
+
+networks:
+  public:
+    driver: bridge
+  internal:
+    driver: bridge
