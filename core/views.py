@@ -75,7 +75,8 @@ def create_order(request):
             "remaining_stock": product.stock_quantity,
         },
         status=201,
-    )import os
+    )
+import os
 import hmac
 import hashlib
 import json
