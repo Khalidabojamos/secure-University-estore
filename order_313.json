@@ -1,0 +1,8 @@
+﻿{
+  "order_id": 313,
+  "customer_id": 1,
+  "user_id": 1,
+  "status": "PENDING_PAYMENT",
+  "total_amount": "32.00",
+  "created_at": "2026-12-15 00:33:06.507358"
+}
