@@ -1,0 +1,10 @@
+=== Test T4 - CSRF Missing Token Rejected ===
+REQUEST:
+POST /api/security/change-email/ HTTP/1.1
+Content-Type: application/json
+
+{"mode": "secure", "email": "m3_test@example.local"}
+
+RESPONSE STATUS: 403
+RESPONSE BODY:
+{"error": "CSRF token or valid Origin required"}

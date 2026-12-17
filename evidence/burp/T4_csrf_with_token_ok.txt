@@ -1,0 +1,11 @@
+=== Test T4 - CSRF Valid Token Allowed ===
+REQUEST:
+POST /api/security/change-email/ HTTP/1.1
+Content-Type: application/json
+X-CSRFToken: test-token-123
+
+{"mode": "secure", "email": "m3_test@example.local"}
+
+RESPONSE STATUS: 200
+RESPONSE BODY:
+{"mode": "secure", "updated": true, "user_id": 4, "email": "m3_test@example.local"}

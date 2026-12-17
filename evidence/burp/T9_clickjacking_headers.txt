@@ -1,0 +1,40 @@
+=== Test T9 - Framing & CSP Headers Check ===
+REQUEST:
+GET / HTTP/1.1
+Host: 127.0.0.1:8000
+
+RESPONSE STATUS: 200
+RESPONSE HEADERS:
+Date: Thu, 17 Dec 2026 14:23:24 GMT
+Server: WSGIServer/0.2 CPython/3.12.16
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Content-Length: 779
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+RESPONSE BODY:
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Secure University e-Store - CUSTOMER Screen</title>
+</head>
+<body style="font-family:sans-serif;padding:20px;">
+  <h1>Secure University e-Store (CUSTOMER Screen)</h1>
+  <nav>
+    <a href="?role=CUSTOMER">Customer</a> |
+    <a href="?role=VENDOR">Vendor</a> |
+    <a href="?role=ADMIN">Admin</a> |
+    <a href="?role=AUDITOR">Auditor</a>
+  </nav><hr/>
+  <p>Active Role view: <strong>CUSTOMER</strong></p>
+  <ul>
+    <li>REST Products: <a href="/api/products/">/api/products/</a></li>
+    <li>REST Create Order: POST /api/orders/</li>
+    <li>PayLab Webhook: POST /api/payments/webhook/</li>
+    <li>Mailpit Inbox: <a href="http://localhost:8025" target="_blank">http://localhost:8025</a></li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,26 @@
+=== Test T8 - API Recon GET /api/nonexistent-m3-check/ ===
+REQUEST:
+GET /api/nonexistent-m3-check/ HTTP/1.1
+Host: 127.0.0.1:8000
+
+RESPONSE STATUS: 404
+RESPONSE HEADERS:
+Date: Thu, 17 Dec 2026 14:23:24 GMT
+Server: WSGIServer/0.2 CPython/3.12.16
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Content-Length: 179
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+RESPONSE BODY:
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>

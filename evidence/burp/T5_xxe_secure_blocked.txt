@@ -1,0 +1,10 @@
+=== Test T5 - XXE Secure Mode Blocked ===
+REQUEST:
+POST /api/security/xxe-check/ HTTP/1.1
+Content-Type: application/json
+
+{"mode": "secure", "xml": "<!DOCTYPE foo><root/>"}
+
+RESPONSE STATUS: 400
+RESPONSE BODY:
+{"mode": "secure", "blocked": true, "reason": "DOCTYPE and external entities are prohibited"}

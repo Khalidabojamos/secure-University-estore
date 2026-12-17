@@ -1,0 +1,10 @@
+=== Test T6 - SSRF Secure Mode Blocked ===
+REQUEST:
+POST /api/security/ssrf-check/ HTTP/1.1
+Content-Type: application/json
+
+{"mode": "secure", "url": "http://127.0.0.1"}
+
+RESPONSE STATUS: 400
+RESPONSE BODY:
+{"mode": "secure", "allowed": false, "reason": "Only https scheme is allowed"}

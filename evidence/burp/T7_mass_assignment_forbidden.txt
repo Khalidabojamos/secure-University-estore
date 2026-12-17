@@ -1,0 +1,10 @@
+=== Test T7 - Mass Assignment Rejected Field ===
+REQUEST:
+POST /api/security/profile-update/ HTTP/1.1
+Content-Type: application/json
+
+{"mode": "secure", "role": "ADMIN"}
+
+RESPONSE STATUS: 400
+RESPONSE BODY:
+{"error": "Restricted fields cannot be modified", "rejected_fields": ["role"]}
